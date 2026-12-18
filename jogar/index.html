@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vaelspire: Dungeon RPG</title>
+<meta name="description" content="RPG de masmorra com puzzle de peças. 200 andares, 12 heróis, 200 monstros. Já disponível no Google Play.">
+<meta name="theme-color" content="#0a0810">
+<meta property="og:title" content="Vaelspire: Dungeon RPG">
+<meta property="og:description" content="RPG de masmorra com puzzle de peças. Já disponível no Google Play.">
+<meta property="og:image" content="https://sandrokso.github.io/vaelspire-privacy/jogar/herois.webp">
+<link rel="icon" href="icone.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;background:#0a0810 radial-gradient(circle at 50% 38%,#4a1c10 0,#0a0810 62%) no-repeat;color:#f3e6c4;font:17px/1.5 system-ui,sans-serif;text-align:center;display:flex;justify-content:center;padding:28px 20px}
+main{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:18px}
+img{max-width:100%;height:auto;display:block}
+.logo{width:300px}
+.herois{border:3px solid #5d6778;border-radius:6px}
+.bt{display:block;width:100%;padding:17px 14px;border-radius:8px;font:700 20px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.ouro{background:linear-gradient(#f0bd55,#c98726);color:#241204;border:3px solid #6b7688}
+.ferro{background:#1b1924;color:#f3e6c4;border:2px solid #5d6778;font-size:16px;padding:13px}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.aj{font-size:15px;color:#c9c3d2}
+.aj b{color:#ffd77a}
+</style>
+</head>
+<body>
+<main>
+<h1><img class="logo" src="logo.webp" width="960" height="501" alt="Vaelspire: Dungeon RPG"></h1>
+<p data-en="Match pieces in 8 directions, cast skills and climb the tower.">Combine peças em 8 direções, use habilidades e suba a torre.</p>
+<img class="herois" src="herois.webp" width="800" height="480" alt="Cinco heróis de Vaelspire em frente a um portão em chamas">
+<a class="bt ouro" id="loja" href="https://play.google.com/store/apps/details?id=com.vaelspire.game" data-en="Open in Google Play">Abrir no Google Play</a>
+<button class="bt ferro" id="copiar" type="button" data-en="Copy link">Copiar link</button>
+<p class="aj" id="ajuda" data-en="Didn't open? Tap <b>⋮</b> at the top and choose <b>Open in browser</b>, or search for <b>Vaelspire</b> on Google Play.">Não abriu? Toque em <b>⋮</b> no alto da tela e escolha <b>Abrir no navegador</b>, ou procure <b>Vaelspire</b> no Google Play.</p>
+</main>
+<script>
+var URL_LOJA='https://play.google.com/store/apps/details?id=com.vaelspire.game',pt=/^pt/i.test(navigator.language||'pt');
+if(!pt){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset.en})}
+// No Android, chama o app da Play Store direto: o navegador interno do Instagram nem sempre faz isso com o link comum
+if(/Android/i.test(navigator.userAgent))document.getElementById('loja').href='intent://details?id=com.vaelspire.game#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(URL_LOJA)+';end';
+document.getElementById('copiar').onclick=function(){var b=this,ok=function(){b.textContent=pt?'Link copiado!':'Link copied!'},velho=function(){var t=document.createElement('textarea');t.value=URL_LOJA;document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();if(r)ok();else b.textContent=URL_LOJA};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(URL_LOJA).then(ok,velho);else velho()};
+</script>
+</body>
+</html>
